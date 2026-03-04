@@ -1,0 +1,8 @@
+export const makeMove = (index) => ({
+  type: "MAKE_MOVE",
+  payload: index,
+});
+
+export const restartGame = () => ({
+  type: "RESTART_GAME",
+});
