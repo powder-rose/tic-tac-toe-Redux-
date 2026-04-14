@@ -1,17 +1,25 @@
-import GameLayout from "./components/GameLayout.jsx";
-import "./index.css";
-import RestartButton from "./components/RestartButton.jsx";
-import { useStore } from "./useStore.js";
+import { Component } from "react";
+import { connect } from "react-redux";
+import GameLayout from "./components/GameLayout";
+import RestartButton from "./components/RestartButton";
+import React from "react";
 
-const Game = () => {
-  const { state } = useStore();
+class Game extends Component {
+  render() {
+    const { isGameEnded } = this.props;
 
-  return (
-    <>
-      <GameLayout />
-      {state.isGameEnded && <RestartButton />}
-    </>
-  );
-};
+    return (
+      <div className="flex justify-center items-center gap-4 flex-wrap w-100">
+        <GameLayout />
+        {isGameEnded && <RestartButton />}
+      </div>
+    );
+  }
+}
 
-export default Game;
+const mapStateToProps = (state) => ({
+  isGameEnded: state.isGameEnded,
+});
+
+export default connect(mapStateToProps)(Game);
+

@@ -1,12 +1,22 @@
-import { useStore } from "../useStore.js";
+import { Component } from "react";
+import { connect } from "react-redux";
+import React from "react";
+import "../index.css"
 
-const InformationLayout = () => {
-  const { state } = useStore();
+class InformationLayout extends Component {
+  render() {
+    const { isDraw, isGameEnded, currentPlayer } = this.props;
 
-  if (state.isDraw) return <h1>Ничья</h1>;
-  if (state.isGameEnded) return <h1>{`Победа: ${state.currentPlayer}`}</h1>;
-  return <h1>{`Ходит: ${state.currentPlayer}`}</h1>;
-};
+    if (isDraw) return <h1 className="text-2xl font-bold">Ничья</h1>;
+    if (isGameEnded) return <h1 className="text-2xl font-bold">{`Победа: ${currentPlayer}`}</h1>;
+    return <h1 className="text-2xl font-bold">{`Ходит: ${currentPlayer}`}</h1>;
+  }
+}
 
+const mapStateToProps = (state) => ({
+  isDraw: state.isDraw,
+  isGameEnded: state.isGameEnded,
+  currentPlayer: state.currentPlayer,
+});
 
-export default InformationLayout;
+export default connect(mapStateToProps)(InformationLayout);

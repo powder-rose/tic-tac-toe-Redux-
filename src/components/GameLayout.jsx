@@ -1,15 +1,17 @@
-import Information from "./Information.jsx";
-import Field from "./Field.jsx";
+import { Component } from "react";
+import Information from "./Information";
+import Field from "./Field";
+import React from "react";
 
-const GameLayout = () => {
-
-  return (
-    <>
-      <Information />
-      <Field />
-    </>
-  );
-};
-
+class GameLayout extends Component {
+  render() {
+    return (
+      <>
+        <Information />
+        <Field />
+      </>
+    );
+  }
+}
 
 export default GameLayout;
